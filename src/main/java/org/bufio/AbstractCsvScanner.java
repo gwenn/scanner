@@ -145,6 +145,8 @@ public abstract class AbstractCsvScanner<T> extends Scanner<T> {
 				// If we're at EOF, we have a non-terminated field.
 				throw new ScanException(String.format("non-terminated quoted field at line %d", startLineno));
 			}
+			// The field will be scanned again from its opening quote.
+			lineno = startLineno;
 		} else if (eor && comment != 0 && start < end && data[start] == comment) { // line comment
 			for (int i = start; i < end; i++) {
 				if (data[i] == '\n') {

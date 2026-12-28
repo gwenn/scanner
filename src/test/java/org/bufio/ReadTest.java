@@ -110,6 +110,8 @@ class ReadTest {
 		tests.add(new ReadTest("TrailingQuote", true, "\"a word\",b\"", new String[][]{{"a word", "b\""}}));
 		tests.add(new ReadTest("ExtraneousQuote", true, "\"a \"word\",\"b\"", null).
 				withError("unescaped \" character", 1, 1));
+		tests.add(new ReadTest("NonTerminatedQuote", true, "a\n\"b\nc\n", new String[][]{{"a"}}).
+				withError("non-terminated quoted field at line 2", 4, 1));
 		tests.add(new ReadTest("FieldCount", "a,b,c\nd,e", new String[][]{{"a", "b", "c"}, {"d", "e"}}));
 		tests.add(new ReadTest("TrailingCommaEOF", "a,b,c,", new String[][]{{"a", "b", "c", ""}}));
 		tests.add(new ReadTest("TrailingCommaEOL", "a,b,c,\n", new String[][]{{"a", "b", "c", ""}}));

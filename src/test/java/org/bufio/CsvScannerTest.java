@@ -202,6 +202,20 @@ public class CsvScannerTest {
 	}
 
 	@Test
+	public void testLinenoLargeBuffer() throws IOException {
+		char[] chars = new char[4096 + 1024];
+		Arrays.fill(chars, 'c');
+		chars[0] = '"';
+		chars[1] = '\n';
+		chars[4200] = '"';
+		chars[4201] = '\n';
+		final CsvScanner r = new CsvScanner(new CharArrayReader(chars));
+		assertTrue(r.scan());
+		assertEquals(3, r.lineno());
+		r.close();
+	}
+
+	@Test
 	public void testPeek() throws IOException {
 		CsvScanner r = new CsvScanner(new StringReader("a,b,c,d,e"));
 		char[] peeks = new char[]{'b', 'c', 'd', 'e', '\0'};
