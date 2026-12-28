@@ -148,5 +148,8 @@ class ReadTest {
 				withError("unescaped \" character", 1, 2));
 		tests.add(new ReadTest("3150", "3376027\t”S” Falls\t\"S\" Falls\t\t4.53333",
 				new String[][]{{"3376027", "”S” Falls", "\"S\" Falls", "", "4.53333"}}).withSeparator('\t'));
+		tests.add(new ReadTest("BOM", "\uFEFFa,b\n\uFEFFc,d\n", new String[][]{{"a", "b"}, {"\uFEFFc", "d"}}));
+		tests.add(new ReadTest("BOMQuoted", true, "\uFEFF\"a,b\",c\n", new String[][]{{"a,b", "c"}}));
+		tests.add(new ReadTest("BOMComment", "\uFEFF#comment\na,b\n", new String[][]{{"a", "b"}}).withComment('#'));
 	}
 }

@@ -213,5 +213,25 @@ public class CsvScannerTest {
 		}
 		r.close();
 	}
+
+	@Test
+	public void testPeekBOM() throws IOException {
+		CsvScanner r = new CsvScanner(new StringReader("\uFEFFa,b"));
+		assertEquals('a', r.peek());
+		r.close();
+	}
+
+	@Test
+	public void testBOMAfterFirstRead() throws IOException {
+		char[] chars = new char[4096 + 1]; // initial buffer size + 1
+		Arrays.fill(chars, 'c');
+		chars[4095] = ',';
+		chars[4096] = '\uFEFF';
+		CsvScanner r = new CsvScanner(new CharArrayReader(chars));
+		assertTrue(r.scan());
+		assertTrue(r.scan());
+		assertEquals("\uFEFF", r.value());
+		r.close();
+	}
 	// TODO scanRow with values = 0, 1, ...
 }

@@ -28,6 +28,8 @@ public abstract class Scanner<T> implements Closeable, CharSequence {
 	private int end;
 
 	private boolean eof;
+	// true until the first read.
+	private boolean bof;
 
 	protected Scanner(@WillCloseWhenClosed @Nonnull Reader r) {
 		init(r);
@@ -54,6 +56,7 @@ public abstract class Scanner<T> implements Closeable, CharSequence {
 		start = 0;
 		end = 0;
 		eof = false;
+		bof = true;
 	}
 
 	/**
@@ -118,6 +121,10 @@ public abstract class Scanner<T> implements Closeable, CharSequence {
 			eof = true;
 		} else {
 			end += n;
+			if (bof && buf[start] == '\uFEFF') { // ignore byte order mark
+				start++;
+			}
+			bof = false;
 		}
 	}
 
